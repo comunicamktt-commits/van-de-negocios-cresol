@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Van de Negócios Cresol</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+<header><div class="w"><b>Painel · Van de Negócios</b><nav><a href="#reservas" class="in hide">Reservas</a><a href="#fotos" class="in hide">Fotos da página</a><a href="/">Página pública</a><a href="#" id="out" class="hide">Sair</a></nav></div></header>
+<main class="w" style="padding-top:40px;padding-bottom:40px">
+<form class="card" id="login" style="max-width:380px"><strong>Acesso restrito</strong>
+<label for="pw">Senha</label><input id="pw" type="password" required autocomplete="current-password">
+<button class="btn" type="submit">Entrar</button><div class="msg err" id="lm" role="status"></div></form>
+
+<div id="app" class="hide">
+<section id="reservas">
+<h2>Painel de aprovação</h2><div class="rule"></div>
+<div class="card"><strong>Aguardando aprovação</strong><ul class="list" id="pend"></ul><div class="msg" id="pmsg" role="status"></div></div>
+<div class="card"><div class="cal-h"><strong>Todos os usos cadastrados</strong><select id="flt" style="width:auto" aria-label="Filtrar por situação"><option value="all">Todos</option><option value="pendente">Em análise</option><option value="aprovada">Aprovados</option><option value="recusada">Recusados</option></select></div>
+<p class="hint">Nos eventos aprovados, use o botão <b>ROI</b> para registrar custos e negócios e gerar o relatório.</p>
+<ul class="list" id="todos"></ul></div>
+<div class="card"><strong>Adicionar uso manualmente</strong><div id="mf" class="fgrid"></div><button class="btn" id="madd" type="button">Adicionar à agenda</button><div class="msg" id="mm" role="status"></div></div>
+</section>
+
+<section id="fotos">
+<h2>Fotos da página principal</h2><div class="rule"></div>
+<p class="sub">Tudo o que aparece no carrossel "Eventos da van" é controlado aqui: publique, edite a legenda, mude a ordem ou tire da página.</p>
+<div class="msg" id="esp" role="status" hidden></div>
+<div class="card note-card" id="imp" hidden><strong>A página ainda mostra as fotos fixas do site</strong>
+<p class="hint">Enquanto nenhuma foto estiver publicada aqui, o carrossel mostra as 4 fotos que vieram com o site. Traga essas fotos para o painel para poder editar a legenda, a ordem ou removê-las.</p>
+<button class="btn" type="button" id="impb">Trazer as fotos atuais para o painel</button><div class="msg" id="impm" role="status"></div></div>
+
+<div class="card"><strong>Adicionar fotos à página</strong>
+<div class="fgrid"><div><label for="pe">Evento</label><input id="pe" placeholder="Ex.: Feira do Agronegócio"></div><div><label for="pl">Local / cidade</label><input id="pl" placeholder="Ex.: Parque de Exposições, Dois Vizinhos"></div>
+<div><label for="pi">Data de início</label><input id="pi" type="date"></div><div><label for="pf">Data final</label><input id="pf" type="date"></div></div>
+<label for="pfile">Fotos</label><input id="pfile" type="file" accept="image/*" multiple>
+<p class="hint">As fotos são reduzidas automaticamente e entram no começo do carrossel, já publicadas.</p>
+<button class="btn" type="button" id="pup">Publicar na página</button><div class="msg" id="pum" role="status"></div></div>
+
+<div class="card"><strong>No carrossel <span class="count" id="pubn"></span></strong><p class="hint">Na ordem em que aparecem na página. Use Subir e Descer para reorganizar.</p><ul class="list plist" id="pub"></ul></div>
+<div class="card"><strong>Fora da página <span class="count" id="offn"></span></strong><p class="hint">Fotos enviadas pelos gerentes aguardando análise e fotos retiradas do carrossel.</p><ul class="list plist" id="off"></ul></div>
+<div class="msg" id="phm" role="status"></div>
+</section>
+</div></main>
+
+<!-- ROI do evento: 1 Custos → 2 Negócios → 3 Relatório -->
+<dialog id="roi" class="wide" aria-labelledby="rt">
+<div class="roi-h"><div><strong id="rt" style="font-size:19px">ROI do evento</strong><div class="hint" id="rsub"></div></div><button class="ib" type="button" id="rx" aria-label="Fechar">&times;</button></div>
+<ol class="steps" id="steps"><li data-s="1">Custos</li><li data-s="2">Negócios</li><li data-s="3">Relatório</li></ol>
+
+<div class="step" data-s="1">
+<p class="hint">Registre tudo o que foi gasto no evento. Pode salvar e voltar depois para completar.</p>
+<div class="crow head" aria-hidden="true"><span>Descrição do custo</span><span>Valor</span><span></span></div>
+<div id="clist"></div>
+<datalist id="csug"><option value="Combustível"><option value="Pedágio"><option value="Alimentação da equipe"><option value="Hospedagem"><option value="Diárias"><option value="Brindes"><option value="Material de divulgação"><option value="Montagem e estrutura"><option value="Inscrição ou espaço no evento"><option value="Outros"></datalist>
+<button class="btn s" type="button" id="cadd" style="margin-top:12px">+ Adicionar custo</button>
+<div class="total"><span>Investimento total</span><b id="ctot">R$ 0,00</b></div>
+<div class="acts"><button class="btn s" type="button" data-save>Salvar rascunho</button><button class="btn" type="button" id="r1n">Avançar</button></div>
+</div>
+
+<div class="step" data-s="2" hidden>
+<p class="hint">Registre os negócios gerados no evento. Campos em branco contam como zero.</p>
+<div class="fgrid" id="nlist"></div>
+<fieldset class="ret"><legend>Valores que entram no retorno do ROI</legend>
+<div id="rlist" class="rchecks"></div>
+<p class="hint">Desmarque um valor se ele já estiver somado em outro, para não contar duas vezes. Exemplo: se o crédito comercial e o de repasse já fazem parte do valor protocolado, deixe marcado só o protocolado.</p></fieldset>
+<div class="acts"><button class="btn s" type="button" id="r2b">Voltar</button><button class="btn s" type="button" data-save>Salvar rascunho</button><button class="btn" type="button" id="r2n">Finalizar e gerar relatório</button></div>
+</div>
+
+<div class="step" data-s="3" hidden>
+<div class="kpis" id="rk"></div>
+<p class="hint" id="rfin"></p>
+<div class="acts"><button class="btn s" type="button" id="r3b">Editar dados</button><a class="btn" id="rrep" href="#" target="_blank" rel="noopener">Abrir relatório</a></div>
+</div>
+<div class="msg" id="rm" role="status"></div>
+</dialog>
+
+<script src="/config.js"></script>
+<script src="/roi.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

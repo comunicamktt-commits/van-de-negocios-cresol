@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Van de Negócios Cresol · Agenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="preload" as="image" href="/media/hero-van.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🚐%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="hero">
+<svg class="ring" viewBox="0 0 520 520" aria-hidden="true"><circle cx="260" cy="260" r="220" fill="none" stroke="#F58220" stroke-width="50"/></svg>
+<header><div class="w"><b>Van de Negócios · Cresol Pioneira</b>
+<nav aria-label="Seções"><a href="#agenda">Agenda</a><a href="#eventos">Eventos</a><a href="#tutoriais">Tutoriais e manual</a><a href="#checklist">Checklist</a></nav></div></header>
+<div class="w hc">
+<h1>Uma agência Cresol onde o <em>cooperado</em> estiver.</h1>
+<p>A Van de Negócios leva atendimento, estrutura e relacionamento para eventos e ações da nossa comunidade. Escolha uma data livre e reserve em poucos passos.</p>
+<div class="acts"><a class="cta" href="#agenda">Agendar a van</a><a class="cta o" href="#eventos">Ver eventos</a></div>
+<div class="free" id="prox"></div>
+</div></div>
+<div class="w"><div class="qb" role="group" aria-label="Escolher datas">
+<div><label for="qs">Data inicial</label><input id="qs" type="date"></div>
+<div><label for="qe">Data final</label><input id="qe" type="date"></div>
+<button class="cta" id="qgo" type="button">Reservar estas datas</button></div></div>
+
+<section id="estrutura"><div class="w">
+<div class="rule"></div><h2>A estrutura da van</h2>
+<p class="sub">Uma agência móvel pronta para atender o cooperado em qualquer lugar.</p>
+<div class="icards">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg><b>Energia</b><p>Ponto de energia 110v ou 220v, ou utilizar as baterias com duração de 1 a 2 dias conforme uso.</p></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><b>Internet</b><p>Starlink com acesso ao B.I. onde estiver.</p></div>
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M6 4c6-2 8 2 13 0v9c-5 2-7-2-13 0"/></svg><b>Materiais de apoio</b><p>Windbanners e balão inflável prontos para uso.</p></div>
+</div></div></section>
+
+<section id="agenda"><div class="w">
+<div class="rule"></div><h2>Agenda da van</h2>
+<p class="sub">Dias em laranja estão reservados e os tracejados aguardam aprovação. As solicitações são confirmadas após análise. Toque em um dia livre para iniciá-lo no formulário e, se a ação durar mais de um dia, toque no último dia.</p>
+<p class="note" id="aviso" hidden></p>
+<div class="cols">
+<div class="card">
+<div class="cal-h"><button class="ib" id="prev" aria-label="Mês anterior">‹</button><strong id="mes"></strong><button class="ib" id="next" aria-label="Próximo mês">›</button></div>
+<div id="grid" role="group" aria-label="Calendário"></div>
+<div class="leg"><span><i style="background:var(--soft)"></i>Livre</span><span><i style="background:var(--o)"></i>Reservada</span><span><i style="background:var(--hl);border:1px dashed var(--o)"></i>Em análise</span><span><i style="background:var(--g)"></i>Hoje</span></div>
+<div id="info" aria-live="polite"></div>
+<ul class="list" id="lista"></ul>
+</div>
+<form class="card" id="f" novalidate>
+<strong>Solicitar reserva da van</strong>
+<label for="gerente">Nome do gerente:</label><input id="gerente" required autocomplete="name">
+<div class="two"><div><label for="agencia">Agência:</label><select id="agencia" required></select></div>
+<div><label for="contato">Telefone ou e-mail:</label><input id="contato" required></div></div>
+<label for="evento">Nome da ação ou evento:</label><input id="evento" required placeholder="Ex.: Dia de campo, feira, ação com cooperados">
+<label for="local">Local:</label><input id="local" required placeholder="Ex.: Praça Central">
+<div class="two"><div><label for="start">Data inicial:</label><input id="start" type="date" required></div>
+<div><label for="end">Data final:</label><input id="end" type="date" required></div></div>
+<label for="obs">Observações:</label><textarea id="obs" rows="3" placeholder="Horário, necessidade de energia externa, público esperado"></textarea>
+<button class="btn" type="submit" id="go">Solicitar reserva</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+</div></div></section>
+
+<section id="eventos"><div class="w">
+<div class="rule"></div><h2>Eventos da van</h2>
+<p class="sub">Fotos e vídeos das ações em que a van esteve presente.</p>
+<div class="gal-nav" id="gnav" hidden><button class="ib" type="button" id="gp" aria-label="Fotos anteriores">&#8249;</button><button class="ib" type="button" id="gn" aria-label="Próximas fotos">&#8250;</button></div>
+<div class="gal" id="gal" tabindex="0" aria-label="Fotos dos eventos. Use as setas para navegar."></div>
+<div style="margin-top:24px"><button class="btn" id="sbo" type="button">Enviar fotos</button></div>
+<dialog id="dlg" aria-labelledby="dt"><form method="dialog" style="margin:0"><strong id="dt" style="font-size:18px">Enviar fotos do seu evento</strong>
+<div class="two"><div><label for="sn">Seu nome</label><input id="sn" autocomplete="name"></div><div><label for="se">Nome do evento</label><input id="se"></div></div>
+<label for="sl">Local / cidade</label><input id="sl" placeholder="Ex.: Parque de Exposições, Dois Vizinhos">
+<div class="two"><div><label for="sd">Data de início do evento</label><input id="sd" type="date"></div><div><label for="sd2">Data final do evento</label><input id="sd2" type="date"></div></div>
+<label for="sf">Fotos</label><input id="sf" type="file" accept="image/*" multiple><p style="margin:6px 0 0;font-size:13px;color:var(--mu)">As fotos são reduzidas automaticamente antes do envio. Para vídeos, mande o arquivo para <a href="mailto:comunicacao.pioneira@cresol.com.br">comunicacao.pioneira@cresol.com.br</a>.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="sb" type="button">Enviar</button><button class="btn s" id="sx" type="button" style="margin-top:18px">Cancelar</button></div>
+<div class="msg" id="sm" role="status"></div></form></dialog>
+</div></section>
+
+<section id="tutoriais"><div class="w">
+<div class="rule"></div><h2>Tutoriais e manual de uso</h2>
+<p class="sub">Assista aos vídeos antes de montar a estrutura e consulte o passo a passo sempre que precisar.</p>
+<div class="tut" id="tut"></div>
+
+<div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><span><b>Manual de uso e checklist da van</b><br><span style="color:var(--mu);font-size:14px">Documento completo em PDF, para consulta e download.</span></span><a class="cta" style="color:#1b1b1b" href="/manual-van-de-negocios.pdf" target="_blank" rel="noopener">Abrir o PDF</a></div>
+<h3 style="font-weight:600;margin:36px 0 12px">Manual de uso</h3>
+<p class="note">Atenção: apenas colaboradores da Cresol Pioneira podem dirigir a van. Se houver muito vento, recolha o toldo.</p>
+<details><summary>1. Primeiros passos</summary><div><ol><li>Estacione em local nivelado e seguro.</li><li>Acione o freio de mão.</li><li>Desligue o motor.</li><li>Confirme se há espaço para abrir o toldo e montar os materiais promocionais.</li></ol></div></details>
+<details><summary>2. Energia e disjuntores</summary><div>
+<p>A conexão externa pode ser de 110 V ou 220 V. Prefira 220 V sempre que possível. Todas as tomadas internas são 220 V.</p>
+<ol><li>Use o cabo apropriado, guardado na parte traseira.</li><li>Ligue o cabo à rede elétrica e à tomada azul, ao lado da porta do motorista.</li><li>Abra o painel elétrico, no escritório, embaixo do banco do lado esquerdo.</li><li>Ative os disjuntores conforme a tabela, sem sobrecarregar.</li><li>Após o uso, deixe todos desligados.</li></ol>
+<div class="tw"><table><tr><th>Disjuntor</th><th>Função</th><th>Observação</th></tr>
+<tr><td>1</td><td>Liga a alimentação externa (bivolt)</td><td></td></tr>
+<tr><td>2</td><td>Liga a rede elétrica interna</td><td></td></tr>
+<tr><td>3</td><td>Luzes, TV e frigobar</td><td>Pode ficar ligado à noite com alimentação externa.</td></tr>
+<tr><td>4</td><td>Ar-condicionado</td><td>Somente com a rede externa acoplada.</td></tr>
+<tr><td>5</td><td>Interliga as baterias do escritório e do motor</td><td>Somente se faltar bateria no motor da van.</td></tr>
+<tr><td>Preto</td><td>Liga as baterias do escritório</td><td>Recomenda-se deixar ligado, mesmo com alimentação externa.</td></tr></table></div></div></details>
+<details><summary>3. Internet (Starlink e Wi-Fi)</summary><div><ol><li>Retire a antena da parte de trás da van, com cuidado.</li><li>Coloque-a em local seguro e com visada livre para o céu.</li></ol>
+<ul><li><b>SSID-ISE:</b> exclusiva para acesso ao BI pelo notebook. Login com usuário e senha do e-mail corporativo.</li><li><b>Cresol_Colaboradores:</b> uso pelo celular dos colaboradores, sem acesso ao BI. Mesmo login.</li></ul></div></details>
+<details><summary>4. Operação do toldo</summary><div><p>O toldo é a parte mais frágil da van. Abra ou feche os dois lados em sincronia e assista ao vídeo demonstrativo antes de usar. Com muito vento, recolha o toldo.</p></div></details>
+<details><summary>5. Materiais de divulgação e água</summary><div><ul><li>4 windbanners, 1 balão inflável, 2 extensões de 5 m e 1 de 10 m.</li><li>Mantenha tudo bem fixo ao chão. Depois do uso, limpe, seque e guarde.</li><li>Confira o nível do reservatório, use a água com moderação e esvazie-o após o uso, se necessário.</li></ul></div></details>
+<details><summary>6. Cuidados básicos e suporte</summary><div><ul><li>Mantenha a van limpa e estacionada em local plano.</li><li>Recolha todos os equipamentos antes de deslocar a van.</li><li>Confirme que o toldo e a escada estão recolhidos e travados antes de seguir viagem.</li></ul><p>Dúvidas ou problemas técnicos: equipe de Comunicação e Marketing, <a href="mailto:comunicacao.pioneira@cresol.com.br">comunicacao.pioneira@cresol.com.br</a>.</p></div></details>
+</div></section>
+
+<section id="checklist"><div class="w">
+<div class="rule"></div><h2>Checklist da van</h2>
+<p class="sub">Confira os itens na retirada e na devolução. Suas marcações ficam salvas apenas neste aparelho.</p>
+<div class="card"><div id="prog" style="font-size:14px;color:var(--mu)"></div><div class="bar"><i id="pb"></i></div>
+<ul class="ck" id="ck"></ul><button class="btn s" id="rst" type="button" style="margin-top:14px">Limpar marcações</button></div>
+</div></section>
+
+
+
+<footer><div class="w">Dúvidas sobre a van: <a href="mailto:comunicacao.pioneira@cresol.com.br">comunicacao.pioneira@cresol.com.br</a>. Material de uso interno.</div></footer>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

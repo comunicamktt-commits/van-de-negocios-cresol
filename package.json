@@ -1,0 +1,7 @@
+{
+  "name": "van-de-negocios-cresol",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agenda da Van de Negócios Cresol Pioneira",
+  "engines": { "node": ">=20" }
+}

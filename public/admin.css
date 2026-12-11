@@ -1,0 +1,57 @@
+/* Painel: complementos do site.css */
+#app section{margin-bottom:56px}
+#app .card{margin-top:20px}
+.hint{color:var(--mu);font-size:14px;margin:6px 0 0}
+.count{color:var(--mu);font-weight:400;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.note-card{border-color:rgba(245,130,32,.45);background:var(--hl)}
+#esp{margin-top:0}
+
+/* Listas de fotos */
+.plist li{align-items:flex-start;flex-wrap:nowrap}
+.plist .thumb{width:112px;height:84px}
+.plist .info{flex:1;min-width:0}
+.plist .info small{line-height:1.5}
+.plist .row{justify-content:flex-end;max-width:330px}
+.plist .edit{flex:1;min-width:0}
+.plist .edit .fgrid label{margin-top:8px}
+.plist .edit .row{justify-content:flex-start;max-width:none;margin-top:12px}
+.tag.o{background:rgba(255,255,255,.08);color:var(--mu)}
+
+/* Botões de ação da lista de usos */
+.btn.s:disabled{opacity:.35;cursor:default}
+.btn.s.roi{border-color:rgba(245,130,32,.55)}
+.btn.s.roi.ok{background:rgba(143,227,191,.12);color:#8fe3bf;border-color:rgba(143,227,191,.4)}
+
+/* Diálogo do ROI */
+dialog.wide{width:min(780px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;padding:24px 26px}
+.roi-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:18px 0 6px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;font-size:13px;font-weight:600;color:var(--mu);padding-top:10px;border-top:3px solid var(--ln)}
+.steps li::before{content:counter(st) ". "}
+.steps li.on{color:var(--tx);border-color:var(--o)}
+.steps li.done{color:var(--tx);border-color:rgba(245,130,32,.45)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 170px 40px;gap:10px;align-items:center;margin-top:8px}
+.crow.head{font-size:12px;color:var(--mu);font-weight:600;margin-top:14px}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:14px;pointer-events:none}
+.money input{padding-left:38px;text-align:right;font-variant-numeric:tabular-nums}
+.crow .ib{width:36px;height:36px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+.total b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin-top:22px}
+.acts .btn{margin:0}
+.acts .btn.s{padding:11px 18px;font-size:14px}
+a.btn{text-decoration:none;display:inline-block}
+.ret{border:1px solid var(--ln);border-radius:12px;padding:12px 16px 14px;margin:20px 0 0}
+.ret legend{font-weight:600;font-size:14px;padding:0 6px}
+.rchecks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.rchecks label{display:flex;gap:8px;align-items:center;margin:4px 0 0;font-weight:500}
+.rchecks input{width:18px;height:18px;accent-color:var(--o)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpis div{background:var(--soft);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.kpis span{display:block;font-size:13px;color:var(--mu)}
+.kpis b{display:block;font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpis .big{border-color:rgba(245,130,32,.55);background:var(--hl)}
+.kpis .big b{color:#ffc58f}
+@media(max-width:620px){.fgrid,.rchecks,.kpis{grid-template-columns:1fr}.crow{grid-template-columns:minmax(0,1fr) 130px 36px}.plist li{flex-wrap:wrap}.plist .row{max-width:none;justify-content:flex-start}}
